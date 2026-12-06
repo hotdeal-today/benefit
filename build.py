@@ -26,6 +26,7 @@ HOST = SITE["host"]
 NAME = SITE["name"]
 UPDATED = SITE["updated"]
 UPDATED_DOT = UPDATED.replace("-", ".")
+CSS_VER = "20261206c"
 GA = SITE["ga"]
 ADSENSE = SITE["adsenseClient"]
 CATS = {c["key"]: c for c in DATA["categories"]}
@@ -236,8 +237,8 @@ def head(title, description, canonical, og_image=True, jsonld=None, rel=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
 {og}<link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
-<link rel="preload" as="style" href="{rel}assets/site.css">
-<link rel="stylesheet" href="{rel}assets/site.css">
+<link rel="preload" as="style" href="{rel}assets/site.css?v={cssv}">
+<link rel="stylesheet" href="{rel}assets/site.css?v={cssv}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
@@ -265,6 +266,7 @@ gtag('js',new Date());gtag('config','{ga}');
         ld=ld,
         adsense=ADSENSE,
         ga=GA,
+        cssv=CSS_VER,
         name=NAME,
         nav="\n      ".join(
             '<a href="%s"%s>%s</a>' % ((rel or "./") if h == "/" else rel + h.lstrip("/"), ' class="hide-sm"' if hide else "", escape(t))
