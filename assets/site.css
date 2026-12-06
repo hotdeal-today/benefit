@@ -158,9 +158,8 @@ img{max-width:100%; height:auto}
 /* ---------- cards ---------- */
 .grid{
   display:grid; gap:16px; margin-top:20px;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
 }
-@media (max-width:1024px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:660px){ .grid{grid-template-columns:1fr; gap:13px} }
 
 .bcard{
@@ -411,13 +410,15 @@ footer .copy{margin-left:auto}
 .slink .ico{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:var(--green-soft); font-size:13px}
 .slink .line{display:block; margin:7px 0 8px; font-size:12.5px; color:var(--muted); line-height:1.6}
 .slink .url{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; color:var(--green-2); word-break:break-all}
+.slink .url::after{content:"↗"; font-size:11px; opacity:.8}
 
 .aff a{
-  display:flex; align-items:center; gap:8px; padding:10px 11px; border-radius:10px;
+  display:flex; flex-direction:column; gap:2px; padding:10px 11px; border-radius:10px;
   background:var(--ivory); border:1px solid var(--line-2);
   font-size:13px; font-weight:800; color:var(--ink);
 }
 .aff a + a{margin-top:7px}
 .aff a:hover{text-decoration:none; border-color:#D6CBB4}
-.aff a em{margin-left:auto; font-style:normal; font-size:10.5px; font-weight:600; color:var(--muted); text-align:right; word-break:break-all}
+.aff .a-top{display:flex; align-items:center; gap:7px}
+.aff .a-url{font-size:10.5px; font-weight:600; color:var(--muted); word-break:break-all}
 .aff .note{margin:9px 0 0; font-size:10.5px; color:var(--muted); line-height:1.6}
