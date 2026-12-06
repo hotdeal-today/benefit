@@ -248,7 +248,7 @@ def build_index():
     <p class="eyebrow">2026 시니어·생활 지원금</p>
     <h1>몰라서 못 받는<br><em>지원금·환급금</em> 12가지</h1>
     <p class="lede">기초연금, 본인부담상한제 환급금, 임플란트·틀니, 보청기, 에너지바우처, 주거급여, 주택연금까지 12개 제도를 2026년 기준으로 정리했습니다. 조건을 고르면 해당되는 항목만 남고, 각 항목에서 공식 신청처로 바로 이동할 수 있습니다.</p>
-    <ul class="meta"><li>지원금 12개</li><li>2026년 공식 기준</li><li>개인정보 입력 없음</li></ul>
+    <ul class="meta"><li>지원금 {n}개</li><li>2026년 공식 기준</li><li>개인정보 입력 없음</li></ul>
     <form class="searchbar" role="search" action="./" method="get">
       <div class="field">
         <span aria-hidden="true">🔍</span>
@@ -290,8 +290,8 @@ def build_index():
 
 <section class="wrap" aria-labelledby="list-title">
   <div class="resultbar" id="result-bar">
-    <h2 id="list-title">2026 지원금 12선</h2>
-    <span class="count" aria-live="polite">12개 중 <b id="result-count">12</b>개 표시</span>
+    <h2 id="list-title">2026 지원금 {n}선</h2>
+    <span class="count" aria-live="polite">{n}개 중 <b id="result-count">{n}</b>개 표시</span>
     <button type="button" class="reset" id="reset">조건 초기화</button>
   </div>
 
@@ -327,6 +327,7 @@ def build_index():
 </section>
 </main>
 """.format(
+        n=len(ITEMS),
         age=chips("age", age_chips),
         hh=chips("hh", hh_chips),
         cat=chips("cat", cat_chips),
