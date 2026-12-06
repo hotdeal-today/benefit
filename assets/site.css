@@ -215,6 +215,7 @@ img{max-width:100%; height:auto}
 }
 .infostrip h3{color:#fff; font-size:17.5px; margin:0 0 4px}
 .infostrip p{margin:0; font-size:14.5px; line-height:1.65; color:#D7E4DB; max-width:640px}
+.infostrip > div{flex:1 1 300px; min-width:0}
 .infostrip .btn{
   margin-left:auto; padding:11px 18px; border-radius:999px; background:#fff; color:var(--green);
   font-size:14px; font-weight:800; white-space:nowrap;
