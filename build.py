@@ -38,6 +38,157 @@ NAV = [
     ("/?cat=housing", "주거·이사", True),
 ]
 
+# 메인·상세 공통 3단 시니어 배너
+PROMOS = [
+    {
+        "cls": "p1",
+        "brand": "더리본",
+        "title": "가전결합상조",
+        "line": "가전 교체 시기와 상조 준비를 함께 알아보세요",
+        "domain": "dbdbdeep.com",
+        "cta": "안내 보기",
+        "href": "https://dbdbdeep.com/ma/link.php?lncd=S00282606BC06119165J",
+    },
+    {
+        "cls": "p2",
+        "brand": "텔몬",
+        "title": "파크골프홈",
+        "line": "가까운 파크골프장과 용품 정보 보기",
+        "domain": "dbdbdeep.com",
+        "cta": "둘러보기",
+        "href": "https://dbdbdeep.com/ma/link.php?lncd=S00282504RC06119176C",
+    },
+    {
+        "cls": "p3",
+        "brand": "쿠팡",
+        "title": "시니어 효도템",
+        "line": "부모님 건강·생활 선물 모아 보기",
+        "domain": "link.coupang.com",
+        "cta": "구경하기",
+        "href": "https://link.coupang.com/a/je0xUfPtcW",
+    },
+]
+
+# 오른쪽 사이드바 맨 위 — 조회기에서 고른 분야에 따라 바뀌는 광고
+SIDE_ADS = [
+    {
+        "cat": "health",
+        "kicker": "병원비·건강 분야",
+        "title": "무릎 보호대",
+        "line": "계단 오르내릴 때 무릎이 불편하다면",
+        "domain": "link.coupang.com",
+        "cta": "쿠팡에서 보기",
+        "href": "https://link.coupang.com/a/je0xUigW1A",
+    },
+    {
+        "cat": "dental",
+        "kicker": "치과·보청기 분야",
+        "title": "임플란트 급여 안내",
+        "line": "만 65세 이상 평생 2개, 본인부담 30%",
+        "domain": "nhis.or.kr",
+        "cta": "공단에서 확인",
+        "href": "https://www.nhis.or.kr",
+    },
+    {
+        "cat": "living",
+        "kicker": "생활비·연금 분야",
+        "title": "텔몬 파크골프홈",
+        "line": "가까운 파크골프장과 용품 정보",
+        "domain": "dbdbdeep.com",
+        "cta": "둘러보기",
+        "href": "https://dbdbdeep.com/ma/link.php?lncd=S00282504RC06119176C",
+    },
+    {
+        "cat": "housing",
+        "kicker": "주거·이사 분야",
+        "title": "더리본 가전결합상조",
+        "line": "이사·가전 교체 시기와 상조 준비",
+        "domain": "dbdbdeep.com",
+        "cta": "안내 보기",
+        "href": "https://dbdbdeep.com/ma/link.php?lncd=S00282606BC06119165J",
+    },
+]
+
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def sent_lines(text):
+    """마침표로 끝나는 문장마다 줄을 바꾼다. (숫자 사이 마침표는 띄어쓰기가 없어 걸리지 않음)"""
+    t = escape(text).strip()
+    return "<br>".join(p for p in SENT_SPLIT.split(t) if p)
+
+
+def promo_block(extra_class=""):
+    cards = "\n".join(
+        """      <a class="pbanner %s" href="%s" target="_blank" rel="noopener sponsored">
+        <span class="pb-ad">광고</span>
+        <span class="pb-brand">%s</span>
+        <strong class="pb-title">%s</strong>
+        <span class="pb-line">%s</span>
+        <span class="pb-foot"><span class="pb-url">%s</span><span class="pb-cta">%s</span></span>
+      </a>"""
+        % (p["cls"], p["href"], escape(p["brand"]), escape(p["title"]), escape(p["line"]), p["domain"], escape(p["cta"]))
+        for p in PROMOS
+    )
+    return """<section class="promos%s" aria-label="시니어 생활 제안">
+  <div class="promos-head">
+    <h2>함께 보면 좋은 시니어 생활 정보</h2>
+    <span class="promos-sub">아래 배너는 광고·제휴 링크입니다</span>
+  </div>
+  <div class="pgrid">
+%s
+  </div>
+  <p class="promos-note">위 배너는 광고·제휴 링크예요. 배너를 통해 상품을 사거나 상담을 신청하면 일정액의 수수료를 받을 수 있어요.<br>상품 조건과 계약 내용은 해당 판매처에서 확인하세요.</p>
+</section>""" % ((" " + extra_class) if extra_class else "", cards)
+
+
+def sidebar():
+    ads = "\n".join(
+        """    <a class="sidead" data-cat="%s"%s href="%s" target="_blank" rel="noopener sponsored">
+      <span class="ad-tag">AD</span>
+      <span class="ad-kicker">%s</span>
+      <span class="ad-title">%s</span>
+      <span class="ad-line">%s</span>
+      <span class="ad-foot">%s<span class="ad-cta">%s</span></span>
+    </a>"""
+        % (
+            a["cat"],
+            "" if a["cat"] == "housing" else " hidden",
+            a["href"],
+            escape(a["kicker"]),
+            escape(a["title"]),
+            escape(a["line"]),
+            a["domain"],
+            escape(a["cta"]),
+        )
+        for a in SIDE_ADS
+    )
+    return """  <aside class="side" aria-label="추천 정보">
+    <div class="sblock">
+      <div class="shead"><b>관심 분야 광고</b><span>분야를 고르면 바뀝니다</span></div>
+%s
+    </div>
+
+    <a class="slink" href="https://www.infotoday.kr/" target="_blank" rel="noopener">
+      <span class="top"><span class="ico">📰</span>인포투데이 경제</span>
+      <span class="line">매일 아침 경제 지표와 생활 금융을 정리한 블로그스팟이에요.</span>
+      <span class="url">www.infotoday.kr <span aria-hidden="true">↗</span></span>
+    </a>
+
+    <a class="slink" href="https://blog.naver.com/all-withyou" target="_blank" rel="noopener">
+      <span class="top"><span class="ico">✍️</span>네이버 경제 블로그</span>
+      <span class="line">지원금·연말정산·앱테크를 직접 써 본 이야기로 풀어냅니다.</span>
+      <span class="url">blog.naver.com/all-withyou <span aria-hidden="true">↗</span></span>
+    </a>
+
+    <div class="sblock aff">
+      <div class="shead"><b>오늘의 제휴</b></div>
+      <a href="https://hotdeal-today.github.io/hotdeal/" target="_blank" rel="noopener"><span aria-hidden="true">🔥</span>오늘의 핫딜<em>hotdeal-today.github.io/hotdeal</em></a>
+      <a href="https://link.coupang.com/a/AF7540170" target="_blank" rel="noopener sponsored"><span aria-hidden="true">🧺</span>쿠팡 생활가전<em>link.coupang.com</em></a>
+      <p class="note">쿠팡 파트너스·제휴 마케팅 활동의 일환으로 일정액의 수수료를 받을 수 있습니다.</p>
+    </div>
+  </aside>""" % ads
+
 
 def age_label(min_age):
     return "만 %d세 이상" % min_age
@@ -125,7 +276,7 @@ def footer(rel=""):
     <a href="https://trip.infotoday.kr/">인포투데이 트래블</a>
     <a href="https://news.infotoday.kr/">인포투데이 뉴스</a>
     <a href="https://coupon.infotoday.kr/">여행 할인쿠폰</a>
-    <span class="copy">정부 공식 사이트가 아닌 정보 안내 사이트입니다.</span>
+    <span class="copy">정부 공식 사이트가 아닌 정보 안내 사이트예요.</span>
   </div>
 </footer>
 <script src="{rel}assets/site.js" defer></script>
@@ -150,7 +301,7 @@ def card_html(item, idx, prefix=""):
         prefix=prefix,
         slug=item["slug"],
         title=escape(item["title"]),
-        summary=escape(item["summary"]),
+        summary=sent_lines(item["summary"]),
         benefit=escape(item["benefit"]),
         who=escape(item["who"]),
         badge=escape(item["badge"]),
@@ -173,8 +324,8 @@ def build_index():
     title = "2026 시니어·생활 지원금 총정리 | 기초연금·본인부담상한제·임플란트·보청기"
     desc = (
         "2026년 기준 기초연금, 건강보험 본인부담상한제 환급금, 임플란트·틀니, 보청기, "
-        "에너지바우처, 주거급여, 주택연금까지 12개 지원금을 한 화면에서 확인하십시오. "
-        "조건을 고르면 해당 항목만 남고, 공식 신청처로 바로 이동할 수 있습니다."
+        "에너지바우처, 주거급여, 주택연금까지 12개 지원금을 한 화면에서 확인하세요. "
+        "조건을 고르면 해당 항목만 남고, 공식 신청처로 바로 이동할 수 있어요."
     )
     jsonld = {
         "@context": "https://schema.org",
@@ -238,7 +389,7 @@ def build_index():
         """    <details>
       <summary>%s</summary>
       <div class="a"><p>%s</p></div>
-    </details>""" % (escape(f["q"]), escape(f["a"]))
+    </details>""" % (escape(f["q"]), sent_lines(f["a"]))
         for f in DATA["faq"]
     )
 
@@ -247,7 +398,7 @@ def build_index():
   <div class="wrap">
     <p class="eyebrow">2026 시니어·생활 지원금</p>
     <h1>몰라서 못 받는<br><em>지원금·환급금</em> 12가지</h1>
-    <p class="lede">기초연금, 본인부담상한제 환급금, 임플란트·틀니, 보청기, 에너지바우처, 주거급여, 주택연금까지 12개 제도를 2026년 기준으로 정리했습니다. 조건을 고르면 해당되는 항목만 남고, 각 항목에서 공식 신청처로 바로 이동할 수 있습니다.</p>
+    <p class="lede">{lede}</p>
     <ul class="meta"><li>지원금 {n}개</li><li>2026년 공식 기준</li><li>개인정보 입력 없음</li></ul>
     <form class="searchbar" role="search" action="./" method="get">
       <div class="field">
@@ -260,12 +411,14 @@ def build_index():
   </div>
 </section>
 
-<section class="finder wrap" aria-labelledby="finder-title">
+<div class="wrap layout">
+  <div class="content">
+<section class="finder" aria-labelledby="finder-title">
   <div class="panel">
     <div class="panel-head">
       <span class="tag">1분 조건 조회</span>
       <h2 id="finder-title">내 조건만 고르면 됩니다</h2>
-      <p class="note">고른 내용은 서버로 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+      <p class="note">고른 내용은 서버로 보내지 않고 이 화면 안에서만 계산해요.</p>
     </div>
     <div class="frow">
       <div class="flabel">연령대</div>
@@ -288,7 +441,7 @@ def build_index():
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="list-title">
+<section aria-labelledby="list-title">
   <div class="resultbar" id="result-bar">
     <h2 id="list-title">2026 지원금 {n}선</h2>
     <span class="count" aria-live="polite">{n}개 중 <b id="result-count">{n}</b>개 표시</span>
@@ -301,30 +454,33 @@ def build_index():
 
   <div class="empty" id="empty">
     <b>조건에 맞는 지원금이 없습니다</b>
-    <p>연령대나 분야를 넓히거나, 검색어를 짧게 바꿔 다시 확인하십시오.</p>
-  </div>
-
-  <div class="infostrip">
-    <div>
-      <h3>내가 받을 수 있는 복지서비스를 한 번에 찾으려면</h3>
-      <p>복지로의 ‘복지멤버십’에 신청해 두면 소득·재산 기준으로 받을 수 있는 복지서비스를 모아 안내받을 수 있습니다.</p>
-    </div>
-    <a class="btn" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로에서 확인하기 ↗</a>
+    <p>연령대나 분야를 넓혀 보거나, 검색어를 짧게 바꿔 다시 확인해 보세요.</p>
   </div>
 </section>
 
-<section class="faq wrap" aria-labelledby="faq-title">
+{promos}
+
+<div class="infostrip">
+  <div>
+    <h3>내가 받을 수 있는 복지서비스를 한 번에 찾으려면</h3>
+    <p>{infostrip}</p>
+  </div>
+  <a class="btn" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로에서 확인하기 ↗</a>
+</div>
+
+<section class="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">자주 묻는 질문</h2>
-  <p class="sub">조회 전에 가장 많이 헷갈려 하는 다섯 가지입니다.</p>
+  <p class="sub">조회 전에 가장 많이 헷갈려 하는 다섯 가지예요.</p>
 {faq}
 </section>
 
-<section class="wrap">
-  <div class="disclaimer">
-    <p><b>기준 안내</b> 이 사이트의 금액과 조건은 2026년 12월 기준 보건복지부, 국민건강보험공단, 복지로, 한국주택금융공사, 한국에너지공단의 공개 자료를 정리한 것입니다. 실제 수급 여부와 금액은 개인의 소득·재산·건강 상태와 지자체 조례에 따라 달라지며, 최종 확인은 각 기관에 문의하십시오.</p>
-    <p>이 사이트는 정부 공식 사이트가 아닌 정보 안내 사이트이며, 어떤 지원금도 대신 신청해 드리지 않습니다. 개인정보를 입력받지 않고, 조회 내용은 브라우저 안에서만 계산됩니다.</p>
+<div class="disclaimer">
+  <p><b>기준 안내</b> {disclaimer1}</p>
+  <p>{disclaimer2}</p>
+</div>
   </div>
-</section>
+{side}
+</div>
 </main>
 """.format(
         n=len(ITEMS),
@@ -333,6 +489,25 @@ def build_index():
         cat=chips("cat", cat_chips),
         cards=cards,
         faq=faq_html,
+        promos=promo_block(),
+        side=sidebar(),
+        lede=sent_lines(
+            "기초연금, 본인부담상한제 환급금, 임플란트·틀니, 보청기, 에너지바우처, 주거급여, "
+            "주택연금까지 12개 제도를 2026년 기준으로 모았어요. 조건을 고르면 해당되는 항목만 남고, "
+            "각 항목에서 공식 신청처로 바로 넘어갈 수 있죠."
+        ),
+        infostrip=sent_lines(
+            "복지로의 ‘복지멤버십’에 신청해 두면 소득·재산 기준으로 받을 수 있는 복지서비스를 모아서 안내받을 수 있어요."
+        ),
+        disclaimer1=sent_lines(
+            "이 사이트의 금액과 조건은 2026년 12월 기준 보건복지부, 국민건강보험공단, 복지로, "
+            "한국주택금융공사, 한국에너지공단의 공개 자료를 정리한 거예요. 실제 수급 여부와 금액은 개인의 "
+            "소득·재산·건강 상태, 지자체 조례에 따라 달라지니까 최종 확인은 각 기관에 문의하세요."
+        ),
+        disclaimer2=sent_lines(
+            "이 사이트는 정부 공식 사이트가 아닌 정보 안내 사이트이고, 어떤 지원금도 대신 신청해 드리지 않아요. "
+            "개인정보를 받지 않고, 조회 내용은 브라우저 안에서만 계산돼요."
+        ),
     )
 
     out = head(title, desc, url, jsonld=jsonld, rel="") + body + footer("")
@@ -344,7 +519,7 @@ def build_index():
 def build_detail(item):
     url = "%s/p/%s.html" % (HOST, item["slug"])
     title = "%s | 2026 신청 조건·금액·방법 | %s" % (item["title"], NAME)
-    desc = (item["summary"] + " " + item["benefit"] + " 2026년 기준 대상, 신청 방법, 공식 신청처를 정리했습니다.")[:180]
+    desc = (item["summary"] + " " + item["benefit"] + " 2026년 기준 대상, 신청 방법, 공식 신청처를 정리했어요.")[:180]
 
     cat_label = CATS[item["cat"]]["label"]
     others = [i for i in ITEMS if i["slug"] != item["slug"]]
@@ -352,7 +527,7 @@ def build_detail(item):
     rest = [i for i in others if i["cat"] != item["cat"]]
     related = (same + rest)[:3]
 
-    checks = "\n".join("          <li>%s</li>" % escape(c) for c in item["checks"])
+    checks = "\n".join("          <li>%s</li>" % sent_lines(c) for c in item["checks"])
     sections = "\n".join(
         """      <section>
         <h2>%s</h2>
@@ -361,8 +536,9 @@ def build_detail(item):
         % (
             escape(s["h"]),
             "\n".join(
-                '        <p class="step">%s</p>' % escape(p) if p.lstrip().startswith("①")
-                else "        <p>%s</p>" % escape(p)
+                '        <p class="step">%s</p>' % sent_lines(p)
+                if p.lstrip()[:1] in "①②③④⑤⑥⑦⑧⑨⑩"
+                else "        <p>%s</p>" % sent_lines(p)
                 for p in s["p"]
             ),
         )
@@ -374,7 +550,7 @@ def build_detail(item):
         <h2>놓치기 쉬운 점</h2>
         <p>%s</p>
       </section>
-""" % escape(item["tips"])
+""" % sent_lines(item["tips"])
 
     official = "\n".join(
         '        <a class="btn-official" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
@@ -385,7 +561,7 @@ def build_detail(item):
         """        <div class="qa">
           <p class="q">Q. %s</p>
           <p class="a">%s</p>
-        </div>""" % (escape(f["q"]), escape(f["a"]))
+        </div>""" % (escape(f["q"]), sent_lines(f["a"]))
         for f in item["faq"]
     )
     rel_html = "\n".join(
@@ -451,7 +627,7 @@ def build_detail(item):
         <span class="bcat">· {agelabel} 대상</span>
       </div>
       <h1>{title}</h1>
-      <p class="lede">{summary}</p>
+      <p class="lede">{lede}</p>
       <ul class="metaline">
         <li>2026년 기준</li>
         <li>업데이트 {upd}</li>
@@ -472,16 +648,18 @@ def build_detail(item):
 {tips}
     </div>
 
+    {promos}
+
     <div class="actionbox">
       <h2>공식 신청·조회 바로가기</h2>
       <div class="btns">
 {official}
       </div>
       <div class="blogslot" data-slug="{slug}"></div>
-      <p class="blog-hint" hidden style="margin:12px 0 0; font-size:13px; color:#6E6A60">신청 방법을 단계별 사진과 함께 정리한 글입니다.</p>
+      <p class="blog-hint" hidden style="margin:12px 0 0; font-size:13px; color:#6E6A60">신청 방법을 단계별 사진과 함께 정리한 글이에요.</p>
     </div>
 
-    <div class="note-box"><b>알아두십시오.</b> {note}</div>
+    <div class="note-box"><b>알아두세요.</b> {note}</div>
 
     <section class="dfaq">
       <h2>자주 묻는 질문</h2>
@@ -496,8 +674,8 @@ def build_detail(item):
     </section>
 
     <div class="disclaimer">
-      <p><b>기준 안내</b> 이 페이지의 금액과 조건은 2026년 12월 기준 공공기관 공개 자료를 정리한 것입니다. 실제 수급 여부와 금액은 개인의 소득·재산·건강 상태와 지자체 조례에 따라 달라지며, 최종 확인은 각 기관에 문의하십시오.</p>
-      <p>이 사이트는 정부 공식 사이트가 아닌 정보 안내 사이트이며, 어떤 지원금도 대신 신청해 드리지 않습니다.</p>
+      <p><b>기준 안내</b> 이 페이지의 금액과 조건은 2026년 12월 기준 공공기관 공개 자료를 정리했어요. 실제 수급 여부와 금액은 개인의 소득·재산·건강 상태와 지자체 조례에 따라 달라지니까 최종 확인은 각 기관에 문의하세요.</p>
+      <p>이 사이트는 정부 공식 사이트가 아닌 정보 안내 사이트이고, 어떤 지원금도 대신 신청해 드리지 않아요.</p>
     </div>
   </article>
 </div>
@@ -507,7 +685,7 @@ def build_detail(item):
         catlabel=cat_label,
         short=escape(item["title"]),
         title=escape(item["title"]),
-        summary=escape(item["summary"]),
+        lede=sent_lines(item["summary"]),
         badge=escape(item["badge"]),
         badgeclass=item.get("badgeClass", ""),
         agelabel=age_label(item["minAge"]),
@@ -518,9 +696,10 @@ def build_detail(item):
         tips=tips_html,
         official=official,
         slug=item["slug"],
-        note=escape(item["note"]),
+        note=sent_lines(item["note"]),
         faq=faq_html,
         related=rel_html,
+        promos=promo_block("in-article"),
     )
 
     out = head(title, desc, url, jsonld=jsonld, rel="../") + body + footer("../")
@@ -557,12 +736,12 @@ def build_static():
         )
     notfound = head(
         "페이지를 찾을 수 없습니다 | " + NAME,
-        "요청하신 페이지를 찾을 수 없습니다. 지원금 전체 목록에서 다시 확인하십시오.",
+        "요청하신 페이지를 찾을 수 없습니다. 지원금 전체 목록에서 다시 확인하세요.",
         HOST + "/404.html",
         og_image=True,
     ) + """<main id="main"><div class="wrap" style="padding:70px 0 40px; max-width:640px">
   <h1 style="font-size:30px; margin-bottom:12px">페이지를 찾을 수 없습니다</h1>
-  <p style="margin:0 0 22px; color:#4A4C44">주소가 바뀌었거나 삭제된 페이지입니다. 지원금 전체 목록에서 다시 찾아 주십시오.</p>
+  <p style="margin:0 0 22px; color:#4A4C44">주소가 바뀌었거나 삭제된 페이지예요. 지원금 전체 목록에서 다시 찾아보세요.</p>
   <a class="btn-official" href="./">지원금 전체 보기 ↗</a>
 </div></main>""" + footer("")
     with open(os.path.join(SITE_DIR, "404.html"), "w", encoding="utf-8") as f:

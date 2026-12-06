@@ -14,8 +14,18 @@
   var searchEl = document.getElementById("q");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var resetBtn = document.getElementById("reset");
+  var sideAds = Array.prototype.slice.call(document.querySelectorAll(".sidead[data-cat]"));
 
   var state = { age: "all", hh: "all", cat: "all", q: "" };
+
+  /* 조회기에서 고른 분야에 따라 오른쪽 사이드바 맨 위 광고를 바꾼다. */
+  function syncSideAd() {
+    if (!sideAds.length) return;
+    var want = state.cat === "all" ? "housing" : state.cat;
+    sideAds.forEach(function (ad) {
+      ad.hidden = ad.dataset.cat !== want;
+    });
+  }
 
   function readQuery() {
     var p = new URLSearchParams(window.location.search);
@@ -65,6 +75,7 @@
     if (countEl) countEl.textContent = shown;
     if (emptyEl) emptyEl.classList.toggle("on", shown === 0);
     syncChips();
+    syncSideAd();
   }
 
   chips.forEach(function (b) {
