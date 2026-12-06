@@ -26,7 +26,7 @@ HOST = SITE["host"]
 NAME = SITE["name"]
 UPDATED = SITE["updated"]
 UPDATED_DOT = UPDATED.replace("-", ".")
-CSS_VER = "20261206e"
+CSS_VER = "20261206f"
 GA = SITE["ga"]
 ADSENSE = SITE["adsenseClient"]
 CATS = {c["key"]: c for c in DATA["categories"]}
@@ -198,7 +198,9 @@ def sidebar():
 
 
 def age_label(min_age):
-    return "만 %d세 이상" % min_age
+    if min_age < 30:
+        return "연령 제한 없음"
+    return "만 %d세 이상 대상" % min_age
 
 
 def head(title, description, canonical, og_image=True, jsonld=None, rel=""):
@@ -250,7 +252,7 @@ gtag('js',new Date());gtag('config','{ga}');
 <a class="skip" href="#main">본문으로 바로가기</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="{home}"><span class="mark">혜</span><span>{name}<small>2026 시니어·생활 지원금</small></span></a>
+    <a class="brand" href="{home}"><span class="mark">혜</span><span>{name}<small>5060 부모님 지원금</small></span></a>
     <nav class="site-nav" aria-label="주요 메뉴">
       {nav}
     </nav>
@@ -329,11 +331,13 @@ def card_html(item, idx, prefix=""):
 
 def build_index():
     url = HOST + "/"
-    title = "2026 시니어·생활 지원금 총정리 | 기초연금·본인부담상한제·임플란트·보청기"
+    n = len(ITEMS)
+    title = "2026 시니어·생활 지원금 %d개 총정리 | 5060 부모님 지원금·감면·환급" % n
     desc = (
-        "2026년 기준 기초연금, 건강보험 본인부담상한제 환급금, 임플란트·틀니, 보청기, "
-        "에너지바우처, 주거급여, 주택연금까지 12개 지원금을 한 화면에서 확인하세요. "
-        "조건을 고르면 해당 항목만 남고, 공식 신청처로 바로 이동할 수 있어요."
+        "2026년 기준 기초연금, 건강보험 본인부담상한제 환급금, 노인장기요양, 치매치료관리비, "
+        "임플란트·틀니, 보청기, 전기·가스·통신비 감면, 근로장려금, 국민내일배움카드, "
+        "에너지바우처, 주거급여, 주택연금까지 %d개 지원금을 한 화면에서 확인하세요. "
+        "조건을 고르면 해당 항목만 남고, 공식 신청처로 바로 이동할 수 있어요." % n
     )
     jsonld = {
         "@context": "https://schema.org",
@@ -353,7 +357,7 @@ def build_index():
             },
             {
                 "@type": "ItemList",
-                "name": "2026 시니어·생활 지원금 12선",
+                "name": "2026 시니어·생활 지원금 %d선" % len(ITEMS),
                 "numberOfItems": len(ITEMS),
                 "itemListElement": [
                     {
@@ -404,8 +408,8 @@ def build_index():
     body = """<main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">2026 시니어·생활 지원금</p>
-    <h1>몰라서 못 받는<br><em>지원금·환급금</em> 12가지</h1>
+    <p class="eyebrow">2026 5060 시니어·부모님 지원금</p>
+    <h1>몰라서 못 받는<br><em>지원금·환급금</em> {n}가지</h1>
     <p class="lede">{lede}</p>
     <ul class="meta"><li>지원금 {n}개</li><li>2026년 공식 기준</li><li>개인정보 입력 없음</li></ul>
     <form class="searchbar" role="search" action="./" method="get">
@@ -500,9 +504,9 @@ def build_index():
         promos=promo_block(),
         side=sidebar(),
         lede=sent_lines(
-            "기초연금, 본인부담상한제 환급금, 임플란트·틀니, 보청기, 에너지바우처, 주거급여, "
-            "주택연금까지 12개 제도를 2026년 기준으로 모았어요. 조건을 고르면 해당되는 항목만 남고, "
-            "각 항목에서 공식 신청처로 바로 넘어갈 수 있죠."
+            "기초연금부터 노인장기요양, 치매치료관리비, 전기·가스·통신비 감면, 근로장려금, "
+            "국민내일배움카드, 전세보증료 지원까지 %d개 제도를 2026년 기준으로 모았어요. "
+            "부모님 것과 내 것을 함께 살펴보고, 조건을 고르면 해당되는 항목만 남겨 볼 수 있죠." % n
         ),
         infostrip=sent_lines(
             "복지로의 ‘복지멤버십’에 신청해 두면 소득·재산 기준으로 받을 수 있는 복지서비스를 모아서 안내받을 수 있어요."
@@ -632,7 +636,7 @@ def build_detail(item):
       <div class="kicker">
         <span class="badge {badgeclass}" style="margin-left:0">{badge}</span>
         <span class="bcat">{catlabel}</span>
-        <span class="bcat">· {agelabel} 대상</span>
+        <span class="bcat">· {agelabel}</span>
       </div>
       <h1>{title}</h1>
       <p class="lede">{lede}</p>

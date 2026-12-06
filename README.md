@@ -1,13 +1,13 @@
 # benefit.infotoday.kr — 인포투데이 혜택
 
-2026년 시니어·생활 지원금 12선을 정리한 정적 사이트입니다. GitHub Pages + Cloudflare DNS로 서비스합니다.
+2026년 5060 시니어·부모님을 위한 지원금·감면·환급 36선을 정리한 정적 사이트입니다. GitHub Pages + Cloudflare DNS로 서비스합니다.
 
 ## 구조
 
 ```
-index.html          메인 (검색 + 연령대/가구형태/분야 필터 + 12개 카드 정적 출력)
-p/<slug>.html       지원금별 상세 페이지 12개 (자동 생성)
-data/benefits.json  모든 데이터의 원본 (지원금 12개 · FAQ · 사이트 설정)
+index.html          메인 (검색 + 연령대/가구형태/분야 필터 + 36개 카드 정적 출력)
+p/<slug>.html       지원금별 상세 페이지 36개 (자동 생성)
+data/benefits.json  모든 데이터의 원본 (지원금 36개 · FAQ · 사이트 설정)
 assets/site.css     공통 스타일
 assets/site.js      조건 조회·검색·블로그 링크 슬롯
 assets/og-benefit.png  공유 카드 이미지
