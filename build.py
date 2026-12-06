@@ -144,7 +144,7 @@ def promo_block(extra_class=""):
   <div class="pgrid">
 %s
   </div>
-  <p class="promos-note">위 배너는 광고·제휴 링크입니다. 배너를 통해 상품을 구매하거나 상담을 신청하면 일정액의 수수료를 받을 수 있습니다.<br>상품 조건과 계약 내용은 해당 판매처에서 확인하십시오.</p>
+  <p class="promos-note">위 배너는 광고·제휴 링크입니다. 배너를 통해 상품을 구매하거나 상담을 신청하면 일정액의 수수료를 받을 수 있습니다.<br> 상품 조건과 계약 내용은 해당 판매처에서 확인하십시오.</p>
 </section>""" % ((" " + extra_class) if extra_class else "", cards)
 
 
