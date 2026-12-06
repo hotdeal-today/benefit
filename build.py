@@ -63,7 +63,7 @@ PROMOS = [
         "cls": "p3",
         "brand": "쿠팡",
         "title": "시니어 효도템",
-        "line": "부모님 건강·생활 선물 모아 보기",
+        "line": "부모님 건강 선물, 침향환 모아 보기",
         "domain": "link.coupang.com",
         "cta": "구경하기",
         "href": "https://link.coupang.com/a/je0xUfPtcW",
