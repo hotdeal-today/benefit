@@ -29,6 +29,9 @@ body{
 h1,h2,h3,h4{color:var(--ink); margin:0; font-weight:800; letter-spacing:-.03em; line-height:1.32}
 a{color:var(--green-2); text-decoration:none}
 a:hover{text-decoration:underline}
+/* 문장 단위 줄바꿈 span — 한 문장씩 끊어 읽도록 모바일에서도 여백을 준다 */
+.sl{display:block}
+.sl + .sl{margin-top:.34em}
 img{max-width:100%; height:auto}
 .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 22px}
 .skip{position:absolute; left:-9999px}
@@ -182,7 +185,8 @@ img{max-width:100%; height:auto}
 .bcard h3{font-size:19px; margin-bottom:8px; letter-spacing:-.035em}
 .bcard h3 a{color:var(--ink)}
 .bcard h3 a:hover{color:var(--green); text-decoration:none}
-.bcard-sum{margin:0 0 14px; font-size:14.5px; line-height:1.65; color:#4C4F47}
+.bcard-sum{margin:0 0 14px; font-size:15px; line-height:1.78; color:#4C4F47}
+.bcard-sum .sl + .sl{margin-top:.24em}
 .bcard-benefit{
   margin:auto 0 12px; padding:11px 13px; border-radius:11px; background:var(--green-soft);
   display:flex; flex-direction:column; gap:1px;
@@ -239,7 +243,7 @@ img{max-width:100%; height:auto}
 }
 .faq details[open] summary::after{content:"−"}
 .faq .a{padding:0 6px 18px 0}
-.faq .a p{margin:0 0 8px; font-size:15.5px; line-height:1.78}
+.faq .a p{margin:0 0 9px; font-size:15.5px; line-height:1.85}
 .faq .a p:last-child{margin-bottom:0}
 
 .disclaimer{margin:44px 0 0; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); line-height:1.72}
@@ -268,21 +272,22 @@ footer .copy{margin-left:auto}
 }
 .factbox .lbl{font-size:12px; font-weight:800; color:var(--green-2); letter-spacing:.05em}
 .factbox .val{display:block; font-size:22px; font-weight:800; color:var(--green); letter-spacing:-.03em; margin:2px 0 10px}
-.factbox ul{margin:0; padding:0; list-style:none; display:grid; gap:7px}
-.factbox li{position:relative; padding-left:24px; font-size:15px; line-height:1.65; color:#3C4038}
+.factbox ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+.factbox li{position:relative; padding-left:24px; font-size:15.5px; line-height:1.8; color:#3C4038}
 .factbox li::before{
   content:"✓"; position:absolute; left:0; top:0; color:var(--green-2); font-weight:800; font-size:14px;
 }
 
 .bodycopy{max-width:820px}
-.bodycopy section{margin:38px 0 0}
-.bodycopy h2{font-size:21px; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line-2)}
-.bodycopy p{margin:0 0 12px; font-size:16px; line-height:1.84}
+.bodycopy section{margin:40px 0 0}
+.bodycopy h2{font-size:21px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid var(--line-2)}
+.bodycopy p{margin:0 0 17px; font-size:16.5px; line-height:1.95}
 .bodycopy p:last-child{margin-bottom:0}
 .bodycopy .step{
-  margin:0 0 10px; padding-left:1.55em; border-left:0;
-  text-indent:-1.55em; font-size:16px; line-height:1.84;
+  margin:0 0 15px; padding-left:0; border-left:0;
+  text-indent:0; font-size:16.5px; line-height:1.95;
 }
+.bodycopy .step .sl{padding-left:1.55em; text-indent:-1.55em}
 
 .actionbox{max-width:820px; margin:36px 0 0; padding:22px; border-radius:16px; background:#FFF; border:1px solid var(--line)}
 .actionbox h2{font-size:18px; margin-bottom:12px}
@@ -301,16 +306,16 @@ footer .copy{margin-left:auto}
 .blogslot .hint{margin:0 0 10px; font-size:13px; color:var(--muted)}
 
 .note-box{
-  max-width:820px; margin:26px 0 0; padding:16px 18px; border-radius:12px;
-  background:var(--gold-soft); border:1px solid #E8DCC2; font-size:14.5px; line-height:1.7; color:#4E4636;
+  max-width:820px; margin:26px 0 0; padding:17px 19px; border-radius:12px;
+  background:var(--gold-soft); border:1px solid #E8DCC2; font-size:15px; line-height:1.85; color:#4E4636;
 }
-.note-box b{color:var(--gold-ink)}
+.note-box b{color:var(--gold-ink); display:block; margin-bottom:5px}
 
 .dfaq{max-width:820px; margin:38px 0 0}
 .dfaq h2{font-size:20px; margin-bottom:10px}
 .dfaq .qa{padding:14px 0; border-top:1px solid var(--line-2)}
 .dfaq .q{font-size:15.5px; font-weight:800; color:var(--ink); margin:0 0 5px}
-.dfaq .a{margin:0; font-size:15px; color:#43473F}
+.dfaq .a{margin:0; font-size:15.5px; color:#43473F; line-height:1.85}
 
 .related{margin:46px 0 0}
 .related h2{font-size:19px; margin-bottom:12px}
@@ -330,7 +335,11 @@ footer .copy{margin-left:auto}
   .article-head h1{font-size:25px}
   .factbox{padding:17px 16px}
   .factbox .val{font-size:19px}
-  .bodycopy p{font-size:15.5px}
+  .factbox li{font-size:15.5px; line-height:1.8}
+  .bodycopy section{margin:36px 0 0}
+  .bodycopy p{font-size:16px; line-height:1.95}
+  .bodycopy .step{font-size:16px}
+  .bcard-sum{font-size:15px; line-height:1.8}
   .actionbox{padding:17px 16px}
   .btn-official,.btn-blog{width:100%; justify-content:center}
 }
