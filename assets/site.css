@@ -340,7 +340,7 @@ footer .copy{margin-left:auto}
   display:grid; grid-template-columns:minmax(0,1fr) 316px; gap:36px; align-items:start;
 }
 .content{min-width:0}
-.side{display:flex; flex-direction:column; gap:14px}
+.side{display:flex; flex-direction:column; gap:14px; padding-top:26px}
 @media (max-width:1000px){
   .layout{grid-template-columns:1fr; gap:28px}
   .side{order:2}
