@@ -368,6 +368,14 @@ def build_detail(item):
         )
         for s in item["sections"]
     )
+    tips_html = ""
+    if item.get("tips"):
+        tips_html = """      <section>
+        <h2>놓치기 쉬운 점</h2>
+        <p>%s</p>
+      </section>
+""" % escape(item["tips"])
+
     official = "\n".join(
         '        <a class="btn-official" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
         % (l["url"], escape(l["label"]))
@@ -461,6 +469,7 @@ def build_detail(item):
 
     <div class="bodycopy">
 {sections}
+{tips}
     </div>
 
     <div class="actionbox">
@@ -506,6 +515,7 @@ def build_detail(item):
         benefit=escape(item["benefit"]),
         checks=checks,
         sections=sections,
+        tips=tips_html,
         official=official,
         slug=item["slug"],
         note=escape(item["note"]),

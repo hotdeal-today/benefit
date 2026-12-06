@@ -9,10 +9,26 @@
     "adsenseClient": "ca-pub-7295173736023787"
   },
   "categories": [
-    { "key": "health", "label": "병원비·건강", "icon": "🏥" },
-    { "key": "dental", "label": "치과·보청기", "icon": "🦷" },
-    { "key": "living", "label": "생활비·연금", "icon": "💰" },
-    { "key": "housing", "label": "주거·이사", "icon": "🏠" }
+    {
+      "key": "health",
+      "label": "병원비·건강",
+      "icon": "🏥"
+    },
+    {
+      "key": "dental",
+      "label": "치과·보청기",
+      "icon": "🦷"
+    },
+    {
+      "key": "living",
+      "label": "생활비·연금",
+      "icon": "💰"
+    },
+    {
+      "key": "housing",
+      "label": "주거·이사",
+      "icon": "🏠"
+    }
   ],
   "items": [
     {
@@ -68,12 +84,25 @@
         }
       ],
       "links": [
-        { "label": "공단 초과금 조회·신청", "url": "https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&mode=view" },
-        { "label": "정부24 안내", "url": "https://www.gov.kr/portal/service/serviceInfo/PTR000050350" }
+        {
+          "label": "공단 초과금 조회·신청",
+          "url": "https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&mode=view"
+        },
+        {
+          "label": "정부24 안내",
+          "url": "https://www.gov.kr/portal/service/serviceInfo/PTR000050350"
+        }
       ],
-      "keywords": ["본인부담상한제", "건강보험 환급금", "병원비 환급", "초과금 조회", "The건강보험"],
+      "keywords": [
+        "본인부담상한제",
+        "건강보험 환급금",
+        "병원비 환급",
+        "초과금 조회",
+        "The건강보험"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "안내문이 실제 거주지로 오지 않으면 환급을 놓치기 쉽습니다. 공단 앱에서 직접 조회하는 것이 가장 확실하며, 병원에서 최고 상한액까지만 결제한 사전급여 진료분은 사후환급 대상에서 빠집니다."
     },
     {
       "slug": "dementia-screening",
@@ -128,12 +157,25 @@
         }
       ],
       "links": [
-        { "label": "중앙치매센터", "url": "https://www.nid.or.kr" },
-        { "label": "복지로", "url": "https://www.bokjiro.go.kr" }
+        {
+          "label": "중앙치매센터",
+          "url": "https://www.nid.or.kr"
+        },
+        {
+          "label": "복지로",
+          "url": "https://www.bokjiro.go.kr"
+        }
       ],
-      "keywords": ["치매 검진", "치매안심센터", "인지선별검사", "CIST", "치매 검사비"],
+      "keywords": [
+        "치매 검진",
+        "치매안심센터",
+        "인지선별검사",
+        "CIST",
+        "치매 검사비"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "선별검사 결과는 당일 나오는 경우가 많지만, 협약병원의 진단·감별검사는 예약 후 2~4주가 걸릴 수 있습니다. 검사비 지원은 검사일이 아니라 대상 여부 확인 시점을 기준으로 판단하므로, 검사 전에 주민센터나 센터에 먼저 확인하십시오."
     },
     {
       "slug": "national-health-checkup",
@@ -188,11 +230,21 @@
         }
       ],
       "links": [
-        { "label": "국민건강보험공단", "url": "https://www.nhis.or.kr" }
+        {
+          "label": "국민건강보험공단",
+          "url": "https://www.nhis.or.kr"
+        }
       ],
-      "keywords": ["국가건강검진", "65세 건강검진", "노인 건강검진", "무료 건강검진", "암검진 주기"],
+      "keywords": [
+        "국가건강검진",
+        "65세 건강검진",
+        "노인 건강검진",
+        "무료 건강검진",
+        "암검진 주기"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "암검진은 일반건강검진과 같은 날 받을 수 있지만, 검진기관이 암검진을 함께 하지 않는 곳도 있습니다. 예약할 때 두 가지를 같이 확인하십시오. 검진표를 받지 못했더라도 공단 앱에서 대상 여부를 확인할 수 있습니다."
     },
     {
       "slug": "implant-denture",
@@ -247,12 +299,25 @@
         }
       ],
       "links": [
-        { "label": "임플란트 급여안내", "url": "https://www.nhis.or.kr/nhis/policy/wbhada13600m01.do" },
-        { "label": "틀니 급여안내", "url": "https://www.nhis.or.kr/nhis/policy/wbhada13800m01.do" }
+        {
+          "label": "임플란트 급여안내",
+          "url": "https://www.nhis.or.kr/nhis/policy/wbhada13600m01.do"
+        },
+        {
+          "label": "틀니 급여안내",
+          "url": "https://www.nhis.or.kr/nhis/policy/wbhada13800m01.do"
+        }
       ],
-      "keywords": ["임플란트 건강보험", "틀니 건강보험", "65세 임플란트", "본인부담 30%", "완전 무치악"],
+      "keywords": [
+        "임플란트 건강보험",
+        "틀니 건강보험",
+        "65세 임플란트",
+        "본인부담 30%",
+        "완전 무치악"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "치과마다 비급여 항목과 금액이 달라 총비용 차이가 큽니다. 같은 조건에서 두 곳 이상 견적을 받아 비교하십시오. 대상자 등록은 시술 전에만 가능하므로, 진료 첫날 등록 여부를 확인하는 것이 좋습니다."
     },
     {
       "slug": "hearing-aid-glasses",
@@ -307,12 +372,25 @@
         }
       ],
       "links": [
-        { "label": "복지로", "url": "https://www.bokjiro.go.kr" },
-        { "label": "보청기 급여 기준", "url": "https://www.nhis.or.kr" }
+        {
+          "label": "복지로",
+          "url": "https://www.bokjiro.go.kr"
+        },
+        {
+          "label": "보청기 급여 기준",
+          "url": "https://www.nhis.or.kr"
+        }
       ],
-      "keywords": ["보청기 지원", "노인 안경 지원", "어르신 보청기", "지자체 보청기", "노인성 난청"],
+      "keywords": [
+        "보청기 지원",
+        "노인 안경 지원",
+        "어르신 보청기",
+        "지자체 보청기",
+        "노인성 난청"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "보청기는 구입보다 적응과 재조정이 중요합니다. 사후 관리를 해 주는 판매점을 고르고, 지원금은 구입 후 청구하는 방식이 많으므로 영수증과 등록증을 보관하십시오."
     },
     {
       "slug": "basic-pension",
@@ -367,12 +445,25 @@
         }
       ],
       "links": [
-        { "label": "정부24 기초연금", "url": "https://www.gov.kr/portal/service/serviceInfo/SSE000000170" },
-        { "label": "복지로 신청", "url": "https://www.bokjiro.go.kr" }
+        {
+          "label": "정부24 기초연금",
+          "url": "https://www.gov.kr/portal/service/serviceInfo/SSE000000170"
+        },
+        {
+          "label": "복지로 신청",
+          "url": "https://www.bokjiro.go.kr"
+        }
       ],
-      "keywords": ["기초연금", "기초연금 수급자격", "2026 기초연금 금액", "선정기준액", "부부 기초연금"],
+      "keywords": [
+        "기초연금",
+        "기초연금 수급자격",
+        "2026 기초연금 금액",
+        "선정기준액",
+        "부부 기초연금"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "신청이 늦으면 늦게 신청한 날부터 지급되며, 소급 지급은 최대 5년까지만 인정됩니다. 주소나 소득이 바뀌면 변경 신고를 해야 감액·정지 같은 불이익을 피할 수 있습니다."
     },
     {
       "slug": "senior-jobs",
@@ -427,12 +518,25 @@
         }
       ],
       "links": [
-        { "label": "한국노인인력개발원", "url": "https://www.kordi.or.kr" },
-        { "label": "복지로 안내", "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/SSE000000100" }
+        {
+          "label": "한국노인인력개발원",
+          "url": "https://www.kordi.or.kr"
+        },
+        {
+          "label": "복지로 안내",
+          "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/SSE000000100"
+        }
       ],
-      "keywords": ["노인일자리", "시니어 일자리", "공익활동 활동비", "노인 사회활동", "시니어클럽"],
+      "keywords": [
+        "노인일자리",
+        "시니어 일자리",
+        "공익활동 활동비",
+        "노인 사회활동",
+        "시니어클럽"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "참여가 확정되면 다른 정부·지자체 일자리 사업과 중복 참여가 제한됩니다. 활동비는 활동 실적에 따라 매달 지급되며, 결근이 많으면 감액될 수 있습니다."
     },
     {
       "slug": "senior-discount",
@@ -486,11 +590,21 @@
         }
       ],
       "links": [
-        { "label": "코레일 경로 할인", "url": "https://www.letskorail.com" }
+        {
+          "label": "코레일 경로 할인",
+          "url": "https://www.letskorail.com"
+        }
       ],
-      "keywords": ["경로우대", "지하철 무임", "KTX 경로할인", "어르신 할인", "고궁 무료"],
+      "keywords": [
+        "경로우대",
+        "지하철 무임",
+        "KTX 경로할인",
+        "어르신 할인",
+        "고궁 무료"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "우대용 교통카드는 지하철 공사나 일부 은행에서 발급합니다. 카드가 없어도 역무원에게 신분증을 보여 주면 무임 승차가 가능합니다. KTX 경로 할인은 예매 단계에서 직접 선택해야 적용됩니다."
     },
     {
       "slug": "energy-voucher",
@@ -545,12 +659,25 @@
         }
       ],
       "links": [
-        { "label": "에너지바우처", "url": "https://www.energyv.or.kr" },
-        { "label": "복지로 신청", "url": "https://www.bokjiro.go.kr" }
+        {
+          "label": "에너지바우처",
+          "url": "https://www.energyv.or.kr"
+        },
+        {
+          "label": "복지로 신청",
+          "url": "https://www.bokjiro.go.kr"
+        }
       ],
-      "keywords": ["에너지바우처", "난방비 지원", "노인 에너지바우처", "국민행복카드", "연탄전환 에너지바우처"],
+      "keywords": [
+        "에너지바우처",
+        "난방비 지원",
+        "노인 에너지바우처",
+        "국민행복카드",
+        "연탄전환 에너지바우처"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "가상카드 방식은 요금 고지서에서 자동 차감되고, 하절기에 쓰지 않은 금액은 동절기 난방비로 넘어갑니다. 반대로 동절기 잔액을 다음 해로 넘길 수는 없으며, 사용 기간이 끝나면 소멸됩니다."
     },
     {
       "slug": "housing-benefit",
@@ -605,12 +732,25 @@
         }
       ],
       "links": [
-        { "label": "주거급여플러스", "url": "https://www.jgplus.go.kr" },
-        { "label": "복지로", "url": "https://www.bokjiro.go.kr" }
+        {
+          "label": "주거급여플러스",
+          "url": "https://www.jgplus.go.kr"
+        },
+        {
+          "label": "복지로",
+          "url": "https://www.bokjiro.go.kr"
+        }
       ],
-      "keywords": ["주거급여", "월세 지원", "집수리 지원", "기준 중위소득 48%", "주거급여플러스"],
+      "keywords": [
+        "주거급여",
+        "월세 지원",
+        "집수리 지원",
+        "기준 중위소득 48%",
+        "주거급여플러스"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "임대차계약서상 금액과 실제로 낸 임차료가 다르면 실제 지급액을 기준으로 심사합니다. 1촌 직계혈족과 맺은 임대차 계약은 인정되지 않으므로, 가족 명의 집에 살고 있다면 주민센터에 먼저 상담하십시오."
     },
     {
       "slug": "home-pension",
@@ -665,11 +805,21 @@
         }
       ],
       "links": [
-        { "label": "한국주택금융공사", "url": "https://www.hf.go.kr" }
+        {
+          "label": "한국주택금융공사",
+          "url": "https://www.hf.go.kr"
+        }
       ],
-      "keywords": ["주택연금", "주택연금 가입조건", "55세 주택연금", "우대형 주택연금", "한국주택금융공사"],
+      "keywords": [
+        "주택연금",
+        "주택연금 가입조건",
+        "55세 주택연금",
+        "우대형 주택연금",
+        "한국주택금융공사"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "초기보증료를 낮춘 대신 연보증료가 0.95%로 올라 오래 이용할수록 총비용이 늘 수 있습니다. 개편 내용은 2026년 3월 이후 신규 신청자에게만 적용되고 기존 가입자에게는 소급되지 않습니다."
     },
     {
       "slug": "senior-welfare-housing",
@@ -724,11 +874,21 @@
         }
       ],
       "links": [
-        { "label": "LH청약플러스", "url": "https://apply.lh.or.kr" }
+        {
+          "label": "LH청약플러스",
+          "url": "https://apply.lh.or.kr"
+        }
       ],
-      "keywords": ["고령자복지주택", "노인 공공임대", "LH 청약", "무주택 어르신", "영구임대"],
+      "keywords": [
+        "고령자복지주택",
+        "노인 공공임대",
+        "LH 청약",
+        "무주택 어르신",
+        "영구임대"
+      ],
       "blog_url": "",
-      "blogspot_url": ""
+      "blogspot_url": "",
+      "tips": "모집공고는 단지별로 짧게 나옵니다. LH청약플러스에서 관심 지역 알림을 켜 두면 놓치지 않습니다. 서류가 빠져 탈락하는 경우가 많으므로 공고문의 서류 목록을 그대로 준비하십시오."
     }
   ],
   "faq": [
