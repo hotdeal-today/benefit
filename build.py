@@ -230,6 +230,7 @@ def head(title, description, canonical, og_image=True, jsonld=None, rel=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="naver-site-verification" content="7047118089cc7a68fd8d11f83127279084f29031" />
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
