@@ -209,7 +209,7 @@ def age_label(min_age):
     return "만 %d세 이상 대상" % min_age
 
 
-def head(title, description, canonical, og_image=True, jsonld=None, rel=""):
+def head(title, description, canonical, og_image=True, jsonld=None, rel="", ads=True):
     og = ""
     if og_image:
         og = (
@@ -253,7 +253,7 @@ def head(title, description, canonical, og_image=True, jsonld=None, rel=""):
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
 gtag('js',new Date());gtag('config','{ga}');
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={adsense}" crossorigin="anonymous"></script>
+{ads_script}
 {ld}</head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -274,6 +274,12 @@ gtag('js',new Date());gtag('config','{ga}');
         og=og,
         ld=ld,
         adsense=ADSENSE,
+        ads_script=(
+            '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>'
+            % ADSENSE
+            if ads
+            else "<!-- 정책 페이지: 광고 스크립트 제외 -->"
+        ),
         ga=GA,
         cssv=CSS_VER,
         name=NAME,
@@ -835,9 +841,9 @@ def build_policy():
     for kind in ("privacy", "terms"):
         doc = POLICY[kind]
         url = HOST + "/" + kind + ".html"
-        page = head(doc["title"], doc["desc"], url, og_image=True)
+        page = head(doc["title"], doc["desc"], url, og_image=True, ads=False)
         page += (
-            '<main id="main"><div class="wrap" style="max-width:780px;padding:34px 0 40px">'
+            '<main id="main"><div class="wrap" style="max-width:780px;padding-top:34px;padding-bottom:40px">'
             '<p style="margin:0 0 10px;font-size:13px;font-weight:700"><a href="./" style="color:#1F5A46">← 지원금 전체 보기</a></p>'
             "<h1 style=\"font-size:28px;line-height:1.3;margin:0 0 10px\">%s</h1>"
             '<p style="margin:0 0 6px;color:#4A4C44;font-size:15px;line-height:1.75">%s</p>'
