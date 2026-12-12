@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+from datetime import date
 from html import escape
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -292,6 +293,8 @@ def footer(rel=""):
     <a href="https://trip.infotoday.kr/">인포투데이 트래블</a>
     <a href="https://news.infotoday.kr/">인포투데이 뉴스</a>
     <a href="https://coupon.infotoday.kr/">여행 할인쿠폰</a>
+    <a href="{rel}privacy.html">개인정보처리방침</a>
+    <a href="{rel}terms.html">이용약관</a>
     <span class="copy">정부 공식 사이트가 아닌 정보 안내 사이트입니다.</span>
   </div>
 </footer>
@@ -340,10 +343,9 @@ def build_index():
     n = len(ITEMS)
     title = "2026 시니어·생활 지원금 %d개 총정리 | 5060 부모님 지원금·감면·환급" % n
     desc = (
-        "2026년 기준 기초연금, 건강보험 본인부담상한제 환급금, 노인장기요양, 치매치료관리비, "
-        "임플란트·틀니, 보청기, 전기·가스·통신비 감면, 근로장려금, 국민내일배움카드, "
-        "에너지바우처, 주거급여, 주택연금까지 %d개 지원금을 한 화면에서 확인할 수 있습니다. "
-        "조건을 고르면 해당 항목만 표시되고, 공식 신청처로 바로 이동합니다." % n
+        "2026년 기준 5060 부모님 지원금·감면·환급 %d가지를 한곳에 정리했습니다. "
+        "기초연금, 본인부담상한제 환급금, 전기·가스·통신비 감면까지 조건을 고르면 "
+        "맞는 항목만 보이고 공식 신청처로 이동합니다." % n
     )
     jsonld = {
         "@context": "https://schema.org",
@@ -730,12 +732,122 @@ def build_detail(item):
 def build_sitemap(urls):
     rows = "\n".join(
         "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>"
-        % (u, UPDATED, "daily" if u == HOST + "/" else "weekly", "1.0" if u == HOST + "/" else "0.8")
+        % (
+            u,
+            UPDATED,
+            "daily" if u == HOST + "/" else "weekly",
+            "1.0" if u == HOST + "/" else ("0.3" if u.endswith(("privacy.html", "terms.html")) else "0.8"),
+        )
         for u in urls
     )
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % rows
     with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
+
+
+POLICY_CONTACT = (
+    '이 방침이나 사이트 내용(지원금 정보 정정·삭제 요청)에 대해 물으실 것이 있으면 '
+    '<a href="https://blog.naver.com/all-withyou" target="_blank" rel="noopener">운영 블로그</a>의 글에 댓글로 남겨 주십시오. '
+    '확인한 뒤 처리하겠습니다.'
+)
+
+POLICY = {
+    "privacy": {
+        "title": "개인정보처리방침 | " + NAME,
+        "h1": "개인정보처리방침",
+        "desc": "인포투데이 혜택(benefit.infotoday.kr)의 개인정보처리방침입니다. 수집 항목, 쿠키와 제3자 광고(Google AdSense), 제휴 링크, 문의처를 안내합니다.",
+        "lead": (
+            "인포투데이 혜택(benefit.infotoday.kr, 이하 “사이트”)은 5060 시니어와 부모님이 받을 수 있는 "
+            "지원금·감면·환급 정보를 정리한 사이트입니다. 이 방침은 사이트가 어떤 정보를 다루고 "
+            "어떤 쿠키와 광고가 쓰이는지 알려 드립니다."
+        ),
+        "body": """<h2 style="font-size:19px;margin:26px 0 8px">1. 수집하는 개인정보</h2>
+<p>사이트는 회원가입이나 로그인 절차가 없고, 이름·전화번호·주소·소득 같은 정보를 입력받지 않습니다. 화면에서 나이·가구 형태·관심 분야를 고르면 해당 지원금만 걸러 보여주는데, 이 계산은 이용자 브라우저 안에서만 이루어지며 서버로 보내지 않습니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">2. 자동으로 모아지는 정보</h2>
+<ul>
+<li>접속 기록: IP 주소, 브라우저·기기 종류, 접속 시각</li>
+<li>이용 기록: 방문한 페이지, 머문 시간, 유입 경로</li>
+<li>쿠키와 비슷한 기술로 저장되는 값</li>
+</ul>
+<p>통계와 광고 게재 목적으로만 쓰며, 특정 개인을 알아보는 데 쓰지 않습니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">3. 쿠키와 제3자 광고</h2>
+<p>사이트는 방문 통계를 보기 위해 Google Analytics를, 광고 게재를 위해 Google AdSense를 사용합니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 표시할 수 있습니다.</p>
+<ul>
+<li>Google의 광고 쿠키 사용 중지: <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a></li>
+<li>제3자 광고 사업자 쿠키 일괄 차단: <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a></li>
+<li>Google의 광고 관련 정보 처리: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 정책 안내</a></li>
+</ul>
+
+<h2 style="font-size:19px;margin:26px 0 8px">4. 제휴 링크</h2>
+<p>사이트의 배너·버튼 가운데 일부는 쿠팡 파트너스와 여행 제휴 프로그램을 거친 링크입니다. 그 링크를 통한 구매·예약에 대해 사이트가 일정액의 수수료를 받을 수 있으며, 이용자가 내는 금액은 달라지지 않습니다. 링크를 눌러 이동한 사이트에서 입력한 정보는 그 사이트의 개인정보처리방침을 따릅니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">5. 보유 및 파기</h2>
+<p>사이트가 직접 모아 보관하는 개인정보가 없으므로 따로 파기할 대상도 없습니다. Google Analytics와 AdSense가 처리하는 정보의 보관 기간과 방식은 Google 정책을 따릅니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">6. 이용자의 권리</h2>
+<p>브라우저 설정에서 쿠키 저장을 막거나 이미 저장된 쿠키를 지울 수 있고, Google 광고 설정에서 맞춤 광고를 끌 수 있습니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">7. 문의처</h2>
+<p>""" + POLICY_CONTACT + """</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">8. 방침 변경</h2>
+<p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 적어 알립니다.</p>""",
+    },
+    "terms": {
+        "title": "이용약관 | " + NAME,
+        "h1": "이용약관",
+        "desc": "인포투데이 혜택(benefit.infotoday.kr) 이용약관입니다. 지원금 정보의 성격과 기준 시점, 제휴 링크, 책임의 한계를 안내합니다.",
+        "lead": "이 약관은 인포투데이 혜택(benefit.infotoday.kr, 이하 “사이트”)의 지원금·감면 정보를 이용할 때 적용됩니다.",
+        "body": """<h2 style="font-size:19px;margin:26px 0 8px">1. 목적</h2>
+<p>이 약관은 사이트가 제공하는 지원금·감면·환급 정보의 이용 조건과, 사이트와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">2. 정보의 성격</h2>
+<p>사이트는 정부·지자체·공공기관이 공개한 자료를 정리해 보여 주는 정보 안내 사이트입니다. 정부나 공공기관의 공식 사이트가 아니며, 신청을 대행하지 않습니다.</p>
+<p>금액과 조건은 2026년 기준 자료를 바탕으로 작성했고 이후 바뀔 수 있습니다. 실제 수급 여부와 금액은 개인의 소득·재산·건강 상태와 지자체 조례에 따라 달라지므로, 신청 전에 해당 기관의 공식 안내에서 다시 확인하셔야 합니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">3. 제휴 링크 고지</h2>
+<p>사이트의 광고·제휴 배너는 쿠팡 파트너스와 여행 제휴 프로그램을 통해 제공되며, 그 링크를 통한 구매·예약에 대해 사이트가 수수료를 받을 수 있습니다. 이 수수료는 이용자가 내는 금액에 영향을 주지 않습니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">4. 저작권</h2>
+<p>사이트의 편집과 구성에 대한 권리는 운영자에게 있습니다. 출처를 밝히지 않은 전재·복제, 자동 수집과 재배포는 허락하지 않습니다. 인용하실 때에는 출처로 사이트 주소를 밝혀 주십시오.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">5. 외부 링크</h2>
+<p>사이트에서 이동한 공공기관·민간 사이트의 내용, 신청 처리, 개인정보 처리에 대해서는 해당 기관과 사업자가 책임집니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">6. 책임의 한계</h2>
+<p>사이트는 정확한 정보를 적으려 노력하지만 내용의 완전성과 최신성을 보장하지 않습니다. 사이트의 정보를 믿고 신청하거나 내린 결정으로 생긴 손해에 대해 사이트는 책임지지 않습니다. 다만 운영자의 고의나 중대한 과실이 있는 경우에는 관련 법령에 따릅니다.</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">7. 문의</h2>
+<p>""" + POLICY_CONTACT + """</p>
+
+<h2 style="font-size:19px;margin:26px 0 8px">8. 약관 변경·준거법</h2>
+<p>약관이 바뀌면 이 페이지에 바뀐 내용과 시행일을 적어 알립니다. 이 약관은 대한민국 법률에 따라 해석됩니다.</p>""",
+    },
+}
+
+
+def build_policy():
+    """개인정보처리방침·이용약관 페이지를 만든다(애드센스·검색 정책 대응)."""
+    today = date.today()
+    date_txt = "%d년 %d월 %d일" % (today.year, today.month, today.day)
+    for kind in ("privacy", "terms"):
+        doc = POLICY[kind]
+        url = HOST + "/" + kind + ".html"
+        page = head(doc["title"], doc["desc"], url, og_image=True)
+        page += (
+            '<main id="main"><div class="wrap" style="max-width:780px;padding:34px 0 40px">'
+            '<p style="margin:0 0 10px;font-size:13px;font-weight:700"><a href="./" style="color:#1F5A46">← 지원금 전체 보기</a></p>'
+            "<h1 style=\"font-size:28px;line-height:1.3;margin:0 0 10px\">%s</h1>"
+            '<p style="margin:0 0 6px;color:#4A4C44;font-size:15px;line-height:1.75">%s</p>'
+            '<p style="margin:0 0 22px;color:#6B6F66;font-size:13px;font-weight:700">시행일 %s · %s</p>'
+            '%s'
+            "</div></main>"
+        ) % (escape(doc["h1"]), escape(doc["lead"]), date_txt, escape(NAME), doc["body"])
+        page += footer("")
+        with open(os.path.join(SITE_DIR, kind + ".html"), "w", encoding="utf-8") as f:
+            f.write(page)
 
 
 def build_static():
@@ -774,6 +886,8 @@ def main():
     for item in ITEMS:
         urls.append(build_detail(item))
     build_static()
+    build_policy()
+    urls += [HOST + "/privacy.html", HOST + "/terms.html"]
     build_sitemap(urls)
     print("index + %d detail pages, %d sitemap urls" % (len(ITEMS), len(urls)))
 
