@@ -11,7 +11,7 @@ import json
 import os
 import re
 import shutil
-from datetime import date
+from datetime import date, datetime, timedelta
 from html import escape
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -235,6 +235,7 @@ def head(title, description, canonical, og_image=True, jsonld=None, rel="", ads=
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="{name} 지원금·감면·환급" href="{host}/rss.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF7F0">
 <meta name="google-adsense-account" content="{adsense}">
@@ -280,6 +281,7 @@ gtag('js',new Date());gtag('config','{ga}');
             if ads
             else "<!-- 정책 페이지: 광고 스크립트 제외 -->"
         ),
+        host=HOST,
         ga=GA,
         cssv=CSS_VER,
         name=NAME,
@@ -735,6 +737,66 @@ def build_detail(item):
     return url
 
 
+def build_rss(limit=50):
+    """네이버 서치어드바이저·RSS 리더용 RSS 2.0 (지원금 안내 최신 항목)."""
+    try:
+        day = datetime.strptime(UPDATED, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        day = datetime.now()
+    base = day.replace(hour=8, minute=0)
+    items = []
+    for idx, item in enumerate(ITEMS[:limit]):
+        dt = base - timedelta(minutes=idx)
+        bits = [item.get("summary", "")]
+        if item.get("benefit"):
+            bits.append("지원 " + item["benefit"])
+        if item.get("who"):
+            bits.append("대상 " + item["who"])
+        desc = " · ".join(b for b in bits if b)
+        url = HOST + "/p/" + item["slug"] + ".html"
+        items.append(
+            "<item>"
+            "<title>%s</title>"
+            "<link>%s</link>"
+            '<guid isPermaLink="true">%s</guid>'
+            "<pubDate>%s</pubDate>"
+            "<category>%s</category>"
+            "<description>%s</description>"
+            "</item>"
+            % (
+                escape(item.get("title", "")),
+                url,
+                url,
+                dt.strftime("%a, %d %b %Y %H:%M:%S +0900"),
+                escape(item.get("badge") or item.get("cat") or ""),
+                escape(desc),
+            )
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "<channel>"
+        "<title>%s</title>"
+        "<link>%s/</link>"
+        '<atom:link href="%s/rss.xml" rel="self" type="application/rss+xml"/>'
+        "<description>%s</description>"
+        "<language>ko-KR</language>"
+        "<lastBuildDate>%s</lastBuildDate>"
+        "<copyright>%s</copyright>"
+        "%s"
+        "</channel></rss>\n"
+        % (
+            escape(NAME + " — " + SITE["tagline"]),
+            HOST,
+            HOST,
+            escape(SITE["description"]),
+            base.strftime("%a, %d %b %Y %H:%M:%S +0900"),
+            escape(NAME),
+            "".join(items),
+        )
+    )
+
+
 def build_sitemap(urls):
     rows = "\n".join(
         "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>"
@@ -900,7 +962,9 @@ def main():
     build_policy()
     urls += [HOST + "/privacy.html", HOST + "/terms.html"]
     build_sitemap(urls)
-    print("index + %d detail pages, %d sitemap urls" % (len(ITEMS), len(urls)))
+    with open(os.path.join(SITE_DIR, "rss.xml"), "w", encoding="utf-8") as f:
+        f.write(build_rss())
+    print("index + %d detail pages, %d sitemap urls, rss.xml" % (len(ITEMS), len(urls)))
 
 
 if __name__ == "__main__":
